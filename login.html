@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Log In - UKM CarPool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        :root {
+            --purple-main: #7C3AED;
+            --purple-dark: #5B21B6;
+            --purple-soft: #EDE9FE;
+            --purple-tint: #F5F3FF;
+            --text-dark: #1E1B4B;
+            --text-muted: #6B7280;
+            --border-color: #E5E7EB;
+            --bg-outer: #E5E7EB;
+            --white: #FFFFFF;
+        }
+
+        body {
+            background-color: var(--bg-outer);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Phone Ratio Container */
+        .phone-screen {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            height: 100dvh;
+            max-height: 932px;
+            background: linear-gradient(180deg, var(--purple-tint) 0%, var(--white) 48%, var(--white) 100%);
+            display: flex;
+            flex-direction: column;
+            padding: 24px 28px;
+            box-shadow: 0 20px 50px rgba(91, 33, 182, 0.12);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Subtle Back Button */
+        .back-btn {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background-color: var(--white);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: background-color 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background-color: var(--purple-soft);
+            color: var(--purple-dark);
+        }
+
+        /* Top 2/4: Title & Description */
+        .top-section {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 24px;
+        }
+
+        .title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+        }
+
+        .title span {
+            color: var(--purple-main);
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-top: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        /* Bottom 3/4 Area: Login Form */
+        .form-section {
+            flex: 3;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 18px;
+            padding-top: 12px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .input-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            padding-left: 4px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px 16px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border-color);
+            background-color: #FAFAFA;
+            font-size: 1rem;
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .input-field::placeholder {
+            color: #9CA3AF;
+        }
+
+        .input-field:focus {
+            border-color: var(--purple-main);
+            background-color: var(--white);
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 14px;
+            background-color: var(--purple-main);
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            margin-top: 8px;
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.28);
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--purple-dark);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .footer-link {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .footer-link a {
+            color: var(--purple-main);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Remove desktop shadow on actual mobile screens */
+        @media (max-width: 450px) {
+            body {
+                background-color: var(--white);
+            }
+            .phone-screen {
+                max-height: none;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="phone-screen">
+        <!-- Back to Homepage -->
+        <a href="index.html" class="back-btn" aria-label="Back to homepage">&#8592;</a>
+
+        <!-- 2/4: Title & Small Description -->
+        <header class="top-section">
+            <h1 class="title">UKM <span>CarPool</span></h1>
+            <p class="subtitle">ride with less cost</p>
+        </header>
+
+        <!-- 3/4: Nombor Matrik & Password Form -->
+        <form action="booking.html" class="form-section">
+            <div class="input-group">
+                <label for="matrik">Nombor Matrik</label>
+                <input 
+                    type="text" 
+                    id="matrik" 
+                    name="matrik" 
+                    class="input-field" 
+                    placeholder="Contoh: A123456" 
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    class="input-field" 
+                    placeholder="Masukkan password" 
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn-primary">Log In</button>
+
+            <p class="footer-link">
+                Belum ada akaun? <a href="signin.html">let's gets started</a>
+            </p>
+        </form>
+    </main>
+
+</body>
+</html>

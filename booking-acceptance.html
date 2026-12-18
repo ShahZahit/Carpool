@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Booking Requests - UKM CarPool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        :root {
+            --purple-main: #7C3AED;
+            --purple-dark: #5B21B6;
+            --purple-soft: #EDE9FE;
+            --purple-tint: #F5F3FF;
+            --text-dark: #1E1B4B;
+            --text-muted: #6B7280;
+            --border-color: #E5E7EB;
+            --bg-outer: #E5E7EB;
+            --white: #FFFFFF;
+            --green-bg: #DCFCE7;
+            --green-text: #166534;
+            --red-bg: #FEE2E2;
+            --red-text: #991B1B;
+            --amber-bg: #FEF3C7;
+            --amber-text: #92400E;
+        }
+
+        body {
+            background-color: var(--bg-outer);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Phone Ratio Container */
+        .phone-screen {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            height: 100dvh;
+            max-height: 932px;
+            background-color: #F9FAFB;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(91, 33, 182, 0.12);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Top Minimalist Header */
+        .top-design {
+            background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-main) 100%);
+            padding: 20px 22px 18px;
+            border-bottom-left-radius: 26px;
+            border-bottom-right-radius: 26px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .top-design::before {
+            content: '';
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            top: -40px;
+            right: -30px;
+        }
+
+        .topbar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 14px;
+        }
+
+        .brand {
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+        }
+
+        .brand span {
+            opacity: 0.85;
+            font-weight: 600;
+        }
+
+        .nav-pills {
+            display: flex;
+            gap: 6px;
+        }
+
+        .nav-pills a {
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.14);
+            padding: 5px 10px;
+            border-radius: 999px;
+            transition: background 0.2s ease;
+        }
+
+        .nav-pills a[aria-current="page"] {
+            background: var(--white);
+            color: var(--purple-dark);
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .hero-text .lead {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.86);
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Summary Strip */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .summary-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px 10px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(30, 27, 75, 0.04);
+        }
+
+        .summary-card .count {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--purple-main);
+        }
+
+        .summary-card .label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Section Label */
+        .section-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding-left: 2px;
+        }
+
+        /* Horizontal Scroll Table Wrapper */
+        .table-wrapper {
+            background-color: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 4px 14px rgba(30, 27, 75, 0.06);
+            border: 1px solid var(--purple-soft);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 880px;
+            font-size: 0.82rem;
+            text-align: left;
+        }
+
+        thead {
+            background-color: var(--purple-tint);
+            border-bottom: 1.5px solid var(--purple-soft);
+        }
+
+        th {
+            padding: 12px 10px;
+            font-weight: 700;
+            color: var(--purple-dark);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px 10px;
+            color: var(--text-dark);
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Fare Input */
+        .fare-input {
+            width: 84px;
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1.5px solid var(--border-color);
+            background-color: #FAFAFA;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .fare-input:focus {
+            border-color: var(--purple-main);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+        }
+
+        .fare-input.error {
+            border-color: #DC2626;
+            background-color: #FEF2F2;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+        }
+
+        .fare-confirmed {
+            font-weight: 800;
+            color: var(--purple-dark);
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .status-pending {
+            background-color: var(--amber-bg);
+            color: var(--amber-text);
+        }
+
+        .status-accepted {
+            background-color: var(--green-bg);
+            color: var(--green-text);
+        }
+
+        .status-declined {
+            background-color: var(--red-bg);
+            color: var(--red-text);
+        }
+
+        /* Action Buttons */
+        .btn-group {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-action {
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.1s ease, opacity 0.2s ease;
+        }
+
+        .btn-action:active {
+            transform: scale(0.95);
+        }
+
+        .btn-accept {
+            background-color: var(--purple-main);
+            color: var(--white);
+        }
+
+        .btn-accept:hover {
+            background-color: var(--purple-dark);
+        }
+
+        .btn-decline {
+            background-color: var(--red-bg);
+            color: var(--red-text);
+        }
+
+        .btn-decline:hover {
+            opacity: 0.85;
+        }
+
+        .btn-disabled {
+            background-color: #F3F4F6;
+            color: #9CA3AF;
+            cursor: default;
+        }
+
+        /* Toast Feedback */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 999;
+            max-width: 390px;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 450px) {
+            body {
+                background-color: #F9FAFB;
+            }
+            .phone-screen {
+                max-height: none;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-screen">
+        <!-- Top Header -->
+        <header class="top-design">
+            <div class="topbar-inner">
+                <div class="brand">UKM <span>CarPool</span></div>
+                <nav class="nav-pills">
+                    <a href="driver.html">Host</a>
+                    <a href="driver-requests.html" aria-current="page">Requests</a>
+                </nav>
+            </div>
+            <div class="hero-text">
+                <h1>Booking Requests</h1>
+                <p class="lead">Enter a fare (RM) before accepting a passenger request.</p>
+            </div>
+        </header>
+
+        <main>
+            <!-- Quick Summary -->
+            <section class="summary-grid">
+                <div class="summary-card">
+                    <div class="count" id="pending-count">3</div>
+                    <div class="label">Pending</div>
+                </div>
+                <div class="summary-card">
+                    <div class="count" id="accepted-count">0</div>
+                    <div class="label">Accepted</div>
+                </div>
+                <div class="summary-card">
+                    <div class="count" id="declined-count">0</div>
+                    <div class="label">Declined</div>
+                </div>
+            </section>
+
+            <!-- Requests Table -->
+            <div class="section-label">Incoming Requests (Swipe →)</div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Ride ID</th>
+                            <th>Passenger</th>
+                            <th>Matric No</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Pickup</th>
+                            <th>Fare (RM)</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- sample rows: replace with database data later -->
+                        <tr>
+                            <td>B0101</td>
+                            <td>R0002</td>
+                            <td>Aina Sofea</td>
+                            <td>A192341</td>
+                            <td>KUO</td>
+                            <td>KBH</td>
+                            <td>09:15</td>
+                            <td>
+                                <input
+                                    type="number"
+                                    class="fare-input"
+                                    name="fare_B0101"
+                                    min="0.10"
+                                    max="9.99"
+                                    step="0.01"
+                                    placeholder="0.00"
+                                    oninput="clearFareError(this)"
+                                    required
+                                >
+                            </td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>
+                                <div class="btn-group">
+                                    <button type="button" class="btn-action btn-accept" onclick="handleDecision(this, 'accepted')">Accept</button>
+                                    <button type="button" class="btn-action btn-decline" onclick="handleDecision(this, 'declined')">Decline</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>B0102</td>
+                            <td>R0002</td>
+                            <td>Nurul Izzah</td>
+                            <td>A194812</td>
+                            <td>KUO</td>
+                            <td>KBH</td>
+                            <td>09:15</td>
+                            <td>
+                                <input
+                                    type="number"
+                                    class="fare-input"
+                                    name="fare_B0102"
+                                    min="0.10"
+                                    max="9.99"
+                                    step="0.01"
+                                    placeholder="0.00"
+                                    oninput="clearFareError(this)"
+                                    required
+                                >
+                            </td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>
+                                <div class="btn-group">
+                                    <button type="button" class="btn-action btn-accept" onclick="handleDecision(this, 'accepted')">Accept</button>
+                                    <button type="button" class="btn-action btn-decline" onclick="handleDecision(this, 'declined')">Decline</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>B0103</td>
+                            <td>R0005</td>
+                            <td>Danish Hakim</td>
+                            <td>A191005</td>
+                            <td>KPZ</td>
+                            <td>FTSM</td>
+                            <td>10:00</td>
+                            <td>
+                                <input
+                                    type="number"
+                                    class="fare-input"
+                                    name="fare_B0103"
+                                    min="0.10"
+                                    max="9.99"
+                                    step="0.01"
+                                    placeholder="0.00"
+                                    oninput="clearFareError(this)"
+                                    required
+                                >
+                            </td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>
+                                <div class="btn-group">
+                                    <button type="button" class="btn-action btn-accept" onclick="handleDecision(this, 'accepted')">Accept</button>
+                                    <button type="button" class="btn-action btn-decline" onclick="handleDecision(this, 'declined')">Decline</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        let toastTimer = null;
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+        }
+
+        function clearFareError(input) {
+            input.classList.remove('error');
+        }
+
+        function handleDecision(button, decision) {
+            const row = button.closest('tr');
+            const badge = row.querySelector('.status-badge');
+            const actionCell = button.closest('.btn-group');
+            const fareInput = row.querySelector('.fare-input');
+
+            if (decision === 'accepted') {
+                const rawValue = fareInput ? fareInput.value.trim() : '';
+                const fare = Number(rawValue);
+
+                if (!rawValue || Number.isNaN(fare) || fare <= 0 || fare > 9.99) {
+                    if (fareInput) {
+                        fareInput.classList.add('error');
+                        fareInput.focus();
+                    }
+                    showToast('Masukkan fare (RM 0.10 – 9.99) sebelum Accept.');
+                    return;
+                }
+
+                const formattedFare = fare.toFixed(2);
+                if (fareInput && fareInput.parentElement) {
+                    fareInput.parentElement.innerHTML = `<span class="fare-confirmed">RM ${formattedFare}</span>`;
+                }
+
+                badge.textContent = 'Accepted';
+                badge.className = 'status-badge status-accepted';
+                actionCell.innerHTML = '<button type="button" class="btn-action btn-disabled" disabled>Confirmed</button>';
+                showToast(`Booking accepted with fare RM ${formattedFare}.`);
+            } else {
+                if (fareInput && fareInput.parentElement) {
+                    fareInput.parentElement.innerHTML = '<span class="fare-confirmed">—</span>';
+                }
+                badge.textContent = 'Declined';
+                badge.className = 'status-badge status-declined';
+                actionCell.innerHTML = '<button type="button" class="btn-action btn-disabled" disabled>Rejected</button>';
+                showToast('Booking declined.');
+            }
+
+            updateCounts();
+        }
+
+        function updateCounts() {
+            const pending = document.querySelectorAll('.status-pending').length;
+            const accepted = document.querySelectorAll('.status-accepted').length;
+            const declined = document.querySelectorAll('.status-declined').length;
+
+            document.getElementById('pending-count').textContent = pending;
+            document.getElementById('accepted-count').textContent = accepted;
+            document.getElementById('declined-count').textContent = declined;
+        }
+    </script>
+
+</body>
+</html>

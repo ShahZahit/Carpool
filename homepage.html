@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Passenger Home - UKM CarPool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        :root {
+            --purple-main: #7C3AED;
+            --purple-dark: #5B21B6;
+            --purple-soft: #EDE9FE;
+            --purple-tint: #F5F3FF;
+            --text-dark: #1E1B4B;
+            --text-muted: #6B7280;
+            --border-color: #E5E7EB;
+            --bg-outer: #E5E7EB;
+            --white: #FFFFFF;
+        }
+
+        body {
+            background-color: var(--bg-outer);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Phone Ratio Container */
+        .phone-screen {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            height: 100dvh;
+            max-height: 932px;
+            background-color: #F9FAFB;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(91, 33, 182, 0.12);
+            overflow: hidden;
+        }
+
+        /* 1/4 Top Section: Minimalist Header Design */
+        .top-design {
+            flex: 1.1;
+            background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-main) 100%);
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-bottom-left-radius: 26px;
+            border-bottom-right-radius: 26px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .top-design::before {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            top: -40px;
+            right: -30px;
+        }
+
+        .top-design::after {
+            content: '';
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            bottom: -25px;
+            left: 20px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .brand {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+        }
+
+        .profile-link {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .hero-text {
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .hero-text p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: 2px;
+        }
+
+        /* 2/4 Middle Section: Destination Search (From & To) */
+        .search-section {
+            flex: 1.4;
+            padding: 18px 22px 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .search-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: 14px 16px;
+            box-shadow: 0 4px 14px rgba(30, 27, 75, 0.05);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .select-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .select-group label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--purple-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot-from {
+            background-color: var(--purple-main);
+        }
+
+        .dot-to {
+            border: 2px solid var(--purple-main);
+            background-color: var(--white);
+        }
+
+        .location-select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-color);
+            background-color: #FAFAFA;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .location-select:focus {
+            border-color: var(--purple-main);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+        }
+
+        /* 3/4 Action Section: Book Ride Button */
+        .action-section {
+            flex: 0.6;
+            padding: 8px 22px;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-book {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 14px;
+            background-color: var(--purple-main);
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.28);
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+
+        .btn-book:hover {
+            background-color: var(--purple-dark);
+        }
+
+        .btn-book:active {
+            transform: scale(0.98);
+        }
+
+        /* 4/4 Bottom Section: Ride Details Table */
+        .details-section {
+            flex: 1.9;
+            padding: 6px 22px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            overflow: hidden;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            padding-left: 2px;
+        }
+
+        .table-wrapper {
+            background-color: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 4px 14px rgba(30, 27, 75, 0.06);
+            border: 1px solid var(--purple-soft);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px; /* Keeps columns readable while scrolling horizontally */
+            font-size: 0.82rem;
+            text-align: left;
+        }
+
+        thead {
+            background-color: var(--purple-tint);
+            border-bottom: 1.5px solid var(--purple-soft);
+        }
+
+        th {
+            padding: 12px 10px;
+            font-weight: 700;
+            color: var(--purple-dark);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px 10px;
+            color: var(--text-dark);
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        td a:not(.btn) {
+            color: var(--purple-main);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Tag Styling */
+        .tag {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .tag.womens {
+            background-color: #FCE7F3;
+            color: #BE185D;
+        }
+
+        /* Small Book Button in Table */
+        .btn.small {
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: var(--purple-main);
+            color: var(--white);
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn.small:hover {
+            background-color: var(--purple-dark);
+        }
+
+        /* Remove desktop shadow on actual mobile screens */
+        @media (max-width: 450px) {
+            body {
+                background-color: #F9FAFB;
+            }
+            .phone-screen {
+                max-height: none;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="phone-screen">
+        <!-- 1/4: Minimalist Design Header -->
+        <header class="top-design">
+            <div class="top-bar">
+                <div class="brand">UKM CarPool</div>
+                <a href="profile.html" class="profile-link" aria-label="User Profile">P</a>
+            </div>
+            <div class="hero-text">
+                <h1>Where are you going?</h1>
+                <p>Share a ride around campus easily</p>
+            </div>
+        </header>
+
+        <!-- 2/4: Destination Search (From & To) -->
+        <section class="search-section">
+            <div class="search-card">
+                <div class="select-group">
+                    <label for="from-select"><span class="dot dot-from"></span> From</label>
+                    <select id="from-select" class="location-select">
+                        <option value="KPZ">KPZ</option>
+                        <option value="FTSM">FTSM</option>
+                        <option value="FUU">FUU</option>
+                        <option value="PPA">PPA</option>
+                        <option value="FKAB">FKAB</option>
+                        <option value="FPEND">FPEND</option>
+                        <option value="KBH">KBH</option>
+                        <option value="KUO">KUO</option>
+                        <option value="PUSANIKA">PUSANIKA</option>
+                        <option value="FPI">FPI</option>
+                        <option value="DECTAR">DECTAR</option>
+                        <option value="KRK">KRK</option>
+                        <option value="UKM SHAPE">UKM SHAPE</option>
+                        <option value="PENGAJARAN">PENGAJARAN</option>
+                        <option value="KIZ">KIZ</option>
+                        <option value="KDO">KDO</option>
+                        <option value="FSSK">FSSK</option>
+                        <option value="PTSL">PTSL</option>
+                        <option value="KAB">KAB</option>
+                        <option value="KIY">KIY</option>
+                    </select>
+                </div>
+
+                <div class="select-group">
+                    <label for="to-select"><span class="dot dot-to"></span> To</label>
+                    <select id="to-select" class="location-select">
+                        <option value="FTSM" selected>FTSM</option>
+                        <option value="KPZ">KPZ</option>
+                        <option value="FUU">FUU</option>
+                        <option value="PPA">PPA</option>
+                        <option value="FKAB">FKAB</option>
+                        <option value="FPEND">FPEND</option>
+                        <option value="KBH">KBH</option>
+                        <option value="KUO">KUO</option>
+                        <option value="PUSANIKA">PUSANIKA</option>
+                        <option value="FPI">FPI</option>
+                        <option value="DECTAR">DECTAR</option>
+                        <option value="KRK">KRK</option>
+                        <option value="UKM SHAPE">UKM SHAPE</option>
+                        <option value="PENGAJARAN">PENGAJARAN</option>
+                        <option value="KIZ">KIZ</option>
+                        <option value="KDO">KDO</option>
+                        <option value="FSSK">FSSK</option>
+                        <option value="PTSL">PTSL</option>
+                        <option value="KAB">KAB</option>
+                        <option value="KIY">KIY</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3/4: Book Ride Button -->
+        <section class="action-section">
+            <button type="button" class="btn-book" onclick="window.location.href='waiting.html'">
+                Book Ride
+            </button>
+        </section>
+
+        <!-- 4/4: Ride Details Table -->
+        <section class="details-section">
+            <div class="section-label">Available Rides (Swipe →)</div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ride ID</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Pickup</th>
+                            <th>Arrive</th>
+                            <th>Cost (RM)</th>
+                            <th>Seats left</th>
+                            <th>Who can join</th>
+                            <th>Plate</th>
+                            <th>Driver ID</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- sample rows: replace with data from the database later -->
+                        <tr>
+                            <td>R0002</td>
+                            <td>KUO</td>
+                            <td>KBH</td>
+                            <td>09:15</td>
+                            <td>09:30</td>
+                            <td>1.50</td>
+                            <td>2</td>
+                            <td><span class="tag womens">Womens only</span></td>
+                            <td>VBN5678</td>
+                            <td><a href="#driver">D0007</a></td>
+                            <td><a class="btn small" href="#book" data-ride="R0002">Book</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
